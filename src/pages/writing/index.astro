@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const essays = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => +new Date(b.data.published) - +new Date(a.data.published)
+);
+---
+
+<BaseLayout
+  title="Essays — Eden's Digital Garden"
+  description="Longer, more finished pieces on cybersecurity, career, and the field."
+>
+  <header class="mb-10">
+    <div class="mb-2">
+      <span class="eyebrow">essays</span>
+    </div>
+    <h1 class="font-display text-[36px] leading-tight text-ink sm:text-[42px]">
+      Longer, finished pieces
+    </h1>
+    <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted">
+      When a note grows up, it lives here. Longer form, edited more carefully,
+      the kind of thing I'd link to from LinkedIn without wincing.
+    </p>
+  </header>
+
+  <ul class="flex flex-col">
+    {essays.map((essay) => {
+      const dateStr = new Date(essay.data.published).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      });
+      return (
+        <li class="border-b border-line/60 py-6 first:pt-0 last:border-none">
+          <a href={`/writing/${essay.id}/`} class="group block">
+            <div class="mb-1.5 font-mono text-[11px] uppercase tracking-wide text-ink-faint">
+              {dateStr}
+            </div>
+            <h2 class="font-display text-[24px] leading-snug text-ink transition group-hover:text-accent">
+              {essay.data.title}
+            </h2>
+            <p class="mt-2 text-[14px] leading-relaxed text-ink-muted">
+              {essay.data.summary}
+            </p>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</BaseLayout>

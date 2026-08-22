@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CurrentlyGrowing from '../components/CurrentlyGrowing.astro';
+import LatestVideo from '../components/LatestVideo.astro';
+import GardenNoteCard from '../components/GardenNoteCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SubscribeBlock from '../components/SubscribeBlock.astro';
+import PlantIcon from '../components/PlantIcon.astro';
+import { getCollection } from 'astro:content';
+import { featuredVideo } from '../data/videos';
+
+const notes = (await getCollection('garden', ({ data }) => !data.draft))
+  .sort((a, b) => +new Date(b.data.tended ?? b.data.planted) - +new Date(a.data.tended ?? a.data.planted))
+  .slice(0, 3);
+
+const projects = (await getCollection('work'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="mb-14 flex flex-col items-start gap-6 sm:mb-16 sm:flex-row sm:gap-8">
+    <!-- Photo placeholder. Replace `public/eden.jpg` with a real photo and uncomment the img. -->
+    <div class="flex h-24 w-24 flex-shrink-0 items-center justify-center rounded-full border border-line bg-accent-soft text-accent">
+      <PlantIcon stage="growing" size={44} />
+      <!-- <img src="/eden.jpg" alt="Eden" class="h-full w-full rounded-full object-cover" /> -->
+    </div>
+    <div>
+      <div class="mb-2 text-[13px] text-ink-muted">
+        hi, I'm Eden <span aria-hidden="true">👋</span>
+      </div>
+      <h1 class="font-display text-[28px] leading-[1.2] text-ink sm:text-[34px]">
+        Software engineer turned cybersecurity researcher, learning in public and growing a little garden of what I find.
+      </h1>
+      <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted">
+        Based in Berlin. MSc in Applied Cybersecurity, focused on
+        software supply chain security. I write, tinker in labs, and put it all here.
+      </p>
+    </div>
+  </section>
+
+  <!-- Currently growing -->
+  <div class="mb-14 sm:mb-16">
+    <CurrentlyGrowing />
+  </div>
+
+  <!-- Latest video -->
+  {featuredVideo && featuredVideo.youtubeId !== 'REPLACE_WITH_REAL_ID' && (
+    <section class="mb-14 sm:mb-16">
+      <div class="mb-4 flex items-baseline justify-between">
+        <h2 class="eyebrow">Latest video</h2>
+        <a href="/videos/" class="text-[12px] text-ink-muted transition hover:text-accent">
+          all videos →
+        </a>
+      </div>
+      <LatestVideo video={featuredVideo} />
+    </section>
+  )}
+
+  <!-- From the garden -->
+  {notes.length > 0 && (
+    <section class="mb-14 sm:mb-16">
+      <div class="mb-4 flex items-baseline justify-between">
+        <h2 class="eyebrow">From the garden</h2>
+        <a href="/garden/" class="text-[12px] text-ink-muted transition hover:text-accent">
+          wander around →
+        </a>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        {notes.map((note) => <GardenNoteCard note={note} />)}
+      </div>
+    </section>
+  )}
+
+  <!-- Selected work -->
+  {projects.length > 0 && (
+    <section class="mb-14 sm:mb-16">
+      <div class="mb-4 flex items-baseline justify-between">
+        <h2 class="eyebrow">Selected work</h2>
+        <a href="/work/" class="text-[12px] text-ink-muted transition hover:text-accent">
+          all work →
+        </a>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+  )}
+
+  <!-- Subscribe -->
+  <SubscribeBlock />
+</BaseLayout>

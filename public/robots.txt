@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edensdigitalgarden.com/sitemap-index.xml

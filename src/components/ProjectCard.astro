@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'work'>;
+}
+const { project } = Astro.props;
+const href = `/work/${project.id}/`;
+const statusLabel = {
+  shipped: 'shipped',
+  wip: 'in progress',
+  archived: 'archived',
+}[project.data.status];
+---
+
+<a
+  href={href}
+  class="group flex h-full flex-col rounded-lg border border-line bg-elevated p-5 transition hover:border-line-strong"
+>
+  <div class="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+    <span>{project.data.kind} · {project.data.year}</span>
+    <span class="text-accent">{statusLabel}</span>
+  </div>
+  <h3 class="font-display text-[20px] leading-snug text-ink transition group-hover:text-accent">
+    {project.data.title}
+  </h3>
+  <p class="mt-2 text-[14px] leading-relaxed text-ink-muted">
+    {project.data.summary}
+  </p>
+</a>

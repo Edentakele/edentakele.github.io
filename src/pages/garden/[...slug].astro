@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StagePill from '../../components/StagePill.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('garden', ({ data }) => !data.draft);
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+interface Props {
+  note: CollectionEntry<'garden'>;
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+
+const plantedStr = new Date(note.data.planted).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+const tendedStr = note.data.tended
+  ? new Date(note.data.tended).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    })
+  : null;
+---
+
+<BaseLayout title={`${note.data.title} — Eden's Digital Garden`} description={note.data.summary}>
+  <article class="mx-auto max-w-garden">
+    <a href="/garden/" class="mb-6 inline-block font-mono text-[11px] uppercase tracking-wide text-ink-muted transition hover:text-accent">
+      ← back to the garden
+    </a>
+
+    <div class="mb-4 flex items-center gap-3">
+      <StagePill stage={note.data.stage} />
+      {note.data.tags.length > 0 && (
+        <span class="text-[11px] text-ink-faint">
+          {note.data.tags.join(' · ')}
+        </span>
+      )}
+    </div>
+
+    <h1 class="font-display text-[36px] leading-tight text-ink sm:text-[42px]">
+      {note.data.title}
+    </h1>
+
+    <div class="mt-4 mb-10 font-mono text-[11px] text-ink-faint">
+      Planted {plantedStr}
+      {tendedStr && ` · last tended ${tendedStr}`}
+    </div>
+
+    <div class="prose-garden">
+      <Content />
+    </div>
+
+    <div class="mt-16 rounded-xl border border-line bg-surface p-5 text-[13px] text-ink-muted">
+      Found something wrong or want to add a thought? Reach out on any of the
+      channels in the footer — I'd rather revise than be right.
+    </div>
+  </article>
+</BaseLayout>

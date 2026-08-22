@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlantIcon from '../components/PlantIcon.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import { socials, contactEmail, cvUrl } from '../data/socials';
+---
+
+<BaseLayout
+  title="About — Eden's Digital Garden"
+  description="A little about me — Eden, software engineer turned cybersecurity researcher, based in Berlin."
+>
+  <article class="mx-auto max-w-garden">
+    <header class="mb-10">
+      <div class="mb-2 flex items-center gap-2 text-accent">
+        <PlantIcon stage="evergreen" size={22} />
+        <span class="eyebrow">about</span>
+      </div>
+      <h1 class="font-display text-[36px] leading-tight text-ink sm:text-[42px]">
+        Hi, I'm Eden
+      </h1>
+    </header>
+
+    <div class="prose-garden">
+      <p>
+        I'm a software engineer turned cybersecurity researcher, currently based
+        in Berlin. This site is where I put the
+        things I make, write, and learn.
+      </p>
+
+      <h2>The short version</h2>
+      <p>
+        I have a bachelor's in software engineering from Addis Ababa University
+        and an MSc in Applied Cybersecurity from the Erasmus Mundus CyberMACS
+        programme — Year 1 at Kadir Has University in Istanbul, Year 2 at SRH
+        Berlin. My thesis focused on software supply chain security: how you
+        detect attacks that sneak into your code before it ever reaches
+        production.
+      </p>
+      <p>
+        Before the MSc, I worked as a research assistant at TÜBİTAK in Istanbul
+        and as a junior full-stack developer at Aquila ICT Solution in Addis
+        Ababa. I also co-founded Jama Software Solutions.
+      </p>
+
+      <h2>What I'm focused on right now</h2>
+      <p>
+        Job-hunting in software supply chain security across Berlin and remote,
+        with a soft spot for the companies that made me fall in love with the
+        field — Chainguard, Snyk, Endor Labs. I'm also open to broader
+        cybersecurity, IT, and software engineering roles.
+      </p>
+      <p>
+        On the side, I'm building a deliberately vulnerable package registry as
+        a teaching tool, working through the PortSwigger Web Security Academy,
+        publishing writeups, and learning German (A2.1 at VHS Treptow-Köpenick).
+      </p>
+
+      <h2>Why "digital garden"</h2>
+      <p>
+        A blog rewards you for publishing finished things on a schedule. A
+        garden rewards you for tending. Most of what I know about this field is
+        still forming — some notes here are seedlings, some are growing, and a
+        few are evergreen. All of them get revisited when I learn more.
+      </p>
+
+      <h2>Elsewhere</h2>
+      <p>
+        Videos on YouTube, shorter thoughts on TikTok and Instagram, longer
+        essays cross-posted to Substack, and code on GitHub. All under
+        <strong>@edensdigitalgarden</strong>.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <section class="mt-16 rounded-xl border border-line bg-surface p-5 sm:p-6">
+      <h2 class="font-display text-[20px] text-ink">Get in touch</h2>
+      <p class="mt-2 text-[14px] text-ink-muted">
+        For work, collaborations, or just to say hi.
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <a
+          href={`mailto:${contactEmail}`}
+          class="inline-flex items-center gap-2 rounded-md border border-accent bg-accent px-4 py-2 text-[13px] transition hover:bg-accent-strong hover:border-accent-strong"
+          style="color: var(--color-page);"
+        >
+          Email me
+        </a>
+        <a
+          href={cvUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-md border border-line-strong px-4 py-2 text-[13px] text-ink transition hover:border-accent hover:text-accent"
+        >
+          Download CV ↗
+        </a>
+        {socials.map((s) => (
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-md border border-line px-3 py-2 text-[13px] text-ink-muted transition hover:border-accent hover:text-accent"
+          >
+            <SocialIcon icon={s.icon} size={14} />
+            {s.label}
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

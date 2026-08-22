@@ -1,0 +1,19 @@
+---
+import PlantIcon from './PlantIcon.astro';
+import { currently } from '../data/currently';
+---
+
+<section class="rounded-xl border border-line bg-surface p-5 sm:p-6">
+  <div class="mb-4 flex items-center gap-1.5 text-accent">
+    <PlantIcon stage="seedling" size={14} />
+    <span class="font-mono text-[11px] uppercase tracking-wide">currently growing</span>
+  </div>
+  <ul class="grid gap-3 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-3">
+    {currently.map((item) => (
+      <li class="flex items-start gap-2 text-[14px] text-ink-muted">
+        <span class="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-accent"></span>
+        <span>{item.text}</span>
+      </li>
+    ))}
+  </ul>
+</section>

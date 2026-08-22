@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LatestVideo from '../components/LatestVideo.astro';
+import { videos } from '../data/videos';
+import SocialIcon from '../components/SocialIcon.astro';
+import { socials } from '../data/socials';
+
+const youtube = socials.find((s) => s.icon === 'youtube');
+---
+
+<BaseLayout
+  title="Videos — Eden's Digital Garden"
+  description="Walkthroughs, lab writeups, and career notes on YouTube."
+>
+  <header class="mb-10">
+    <div class="mb-2">
+      <span class="eyebrow">videos</span>
+    </div>
+    <h1 class="font-display text-[36px] leading-tight text-ink sm:text-[42px]">
+      Learning out loud on YouTube
+    </h1>
+    <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted">
+      Walkthroughs, lab writeups, and notes on breaking into cybersecurity. If
+      you'd rather subscribe than check back, the button is right here.
+    </p>
+    {youtube && (
+      <a
+        href={youtube.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-5 inline-flex items-center gap-2 rounded-md border border-line px-4 py-2 text-[13px] text-ink-muted transition hover:border-accent hover:text-accent"
+      >
+        <SocialIcon icon="youtube" size={15} />
+        Subscribe on YouTube
+      </a>
+    )}
+  </header>
+
+  <div class="flex flex-col gap-3">
+    {videos.map((v) => <LatestVideo video={v} />)}
+  </div>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('work')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="Projects — Eden's Digital Garden"
+  description="Research, side projects, and labs. Shipped, in-progress, and archived."
+>
+  <header class="mb-10">
+    <div class="mb-2">
+      <span class="eyebrow">projects</span>
+    </div>
+    <h1 class="font-display text-[36px] leading-tight text-ink sm:text-[42px]">
+      Things I've built and things I'm building
+    </h1>
+    <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted">
+      Research from my MSc, side projects I chose myself, and lab work I publish
+      as I go. Each has its own writeup with context, decisions, and what I'd do
+      differently next time.
+    </p>
+  </header>
+
+  <div class="grid gap-3 sm:grid-cols-2">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+</BaseLayout>

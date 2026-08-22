@@ -1,0 +1,36 @@
+---
+import SocialIcon from './SocialIcon.astro';
+import { socials } from '../data/socials';
+import { location } from '../data/currently';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line/60">
+  <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 px-6 py-8 sm:flex-row sm:items-center">
+    <div class="flex flex-col gap-1">
+      <div class="font-mono text-[11px] uppercase tracking-wide text-ink-faint">
+        {location} · @edensdigitalgarden
+      </div>
+      <div class="text-[13px] text-ink-muted">
+        © {year} Eden. Built as a garden — tended irregularly.
+      </div>
+    </div>
+
+    <ul class="flex items-center gap-4 text-ink-muted">
+      {socials.map((s) => (
+        <li>
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={s.label}
+            class="inline-flex items-center transition hover:text-accent"
+          >
+            <SocialIcon icon={s.icon} size={18} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>

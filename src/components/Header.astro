@@ -1,0 +1,82 @@
+---
+import PlantIcon from './PlantIcon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { cvUrl } from '../data/socials';
+
+const nav = [
+  { href: '/work/', label: 'work' },
+  { href: '/garden/', label: 'garden' },
+  { href: '/writing/', label: 'writing' },
+  { href: '/videos/', label: 'videos' },
+  { href: '/about/', label: 'about' },
+];
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href);
+---
+
+<header class="border-b border-line/60">
+  <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
+    <a href="/" class="group inline-flex items-center gap-2 text-[15px] font-medium">
+      <span class="text-accent transition group-hover:text-accent-strong">
+        <PlantIcon stage="growing" size={20} />
+      </span>
+      <span>eden's digital garden</span>
+    </a>
+
+    <nav class="flex items-center gap-1 sm:gap-2">
+      <ul class="hidden items-center gap-1 sm:flex">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                'rounded-md px-3 py-1.5 text-[13px] transition',
+                isActive(item.href)
+                  ? 'text-ink'
+                  : 'text-ink-muted hover:text-ink',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a
+            href={cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-md px-3 py-1.5 text-[13px] text-ink-muted transition hover:text-accent"
+          >
+            cv ↗
+          </a>
+        </li>
+      </ul>
+      <ThemeToggle />
+    </nav>
+  </div>
+
+  <!-- mobile nav -->
+  <nav class="border-t border-line/60 sm:hidden">
+    <ul class="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 py-2 text-[13px]">
+      {nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={[
+              'rounded-md px-3 py-1.5 transition',
+              isActive(item.href) ? 'text-ink' : 'text-ink-muted hover:text-ink',
+            ]}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={cvUrl} target="_blank" rel="noopener noreferrer" class="rounded-md px-3 py-1.5 text-ink-muted">
+          cv ↗
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

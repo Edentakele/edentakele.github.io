@@ -1,0 +1,29 @@
+---
+import StagePill from './StagePill.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  note: CollectionEntry<'garden'>;
+}
+const { note } = Astro.props;
+const href = `/garden/${note.id}/`;
+---
+
+<a
+  href={href}
+  class="group flex items-center justify-between gap-4 rounded-lg border border-line bg-elevated px-4 py-3.5 transition hover:border-line-strong sm:px-5 sm:py-4"
+>
+  <div class="min-w-0 flex-1">
+    <h3 class="font-display text-[17px] leading-snug text-ink transition group-hover:text-accent sm:text-[18px]">
+      {note.data.title}
+    </h3>
+    {note.data.summary && (
+      <p class="mt-1 truncate text-[13px] text-ink-muted">
+        {note.data.summary}
+      </p>
+    )}
+  </div>
+  <div class="flex-shrink-0">
+    <StagePill stage={note.data.stage} />
+  </div>
+</a>

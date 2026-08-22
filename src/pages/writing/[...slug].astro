@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const essays = await getCollection('writing', ({ data }) => !data.draft);
+  return essays.map((essay) => ({
+    params: { slug: essay.id },
+    props: { essay },
+  }));
+}
+
+interface Props {
+  essay: CollectionEntry<'writing'>;
+}
+
+const { essay } = Astro.props;
+const { Content } = await render(essay);
+
+const dateStr = new Date(essay.data.published).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout title={`${essay.data.title} — Eden's Digital Garden`} description={essay.data.summary}>
+  <article class="mx-auto max-w-garden">
+    <a href="/writing/" class="mb-6 inline-block font-mono text-[11px] uppercase tracking-wide text-ink-muted transition hover:text-accent">
+      ← back to essays
+    </a>
+
+    <div class="mb-4 font-mono text-[11px] uppercase tracking-wide text-ink-faint">
+      {dateStr}
+      {essay.data.tags.length > 0 && ` · ${essay.data.tags.join(' · ')}`}
+    </div>
+
+    <h1 class="font-display text-[36px] leading-tight text-ink sm:text-[44px]">
+      {essay.data.title}
+    </h1>
+
+    <p class="mt-4 mb-10 text-[17px] leading-relaxed text-ink-muted">
+      {essay.data.summary}
+    </p>
+
+    <div class="prose-garden">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

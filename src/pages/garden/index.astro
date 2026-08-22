@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GardenNoteCard from '../../components/GardenNoteCard.astro';
+import PlantIcon from '../../components/PlantIcon.astro';
+import { getCollection } from 'astro:content';
+
+const notes = (await getCollection('garden', ({ data }) => !data.draft)).sort(
+  (a, b) =>
+    +new Date(b.data.tended ?? b.data.planted) -
+    +new Date(a.data.tended ?? a.data.planted)
+);
+
+const stages = [
+  { key: 'seedling', label: 'Seedling', desc: 'Rough, mostly questions. Read with generosity.' },
+  { key: 'growing', label: 'Growing', desc: 'Being tended and expanding — still moving.' },
+  { key: 'evergreen', label: 'Evergreen', desc: 'Mature enough that I stand behind it.' },
+] as const;
+
+const byStage = {
+  seedling: notes.filter((n) => n.data.stage === 'seedling'),
+  growing: notes.filter((n) => n.data.stage === 'growing'),
+  evergreen: notes.filter((n) => n.data.stage === 'evergreen'),
+};
+---
+
+<BaseLayout
+  title="The Garden — Eden's Digital Garden"
+  description="Notes on cybersecurity, supply chain security, eBPF, and things I'm currently learning. Some rough, some polished."
+>
+  <header class="mb-10">
+    <div class="mb-3 flex items-center gap-2 text-accent">
+      <PlantIcon stage="growing" size={22} />
+      <span class="eyebrow">the garden</span>
+    </div>
+    <h1 class="font-display text-[36px] leading-tight text-ink sm:text-[42px]">
+      Notes I'm tending
+    </h1>
+    <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted">
+      Ideas at different stages of growth. Seedlings are rough thoughts, mostly
+      questions. Growing notes are being actively tended. Evergreen ones are
+      mature enough that I'd stand behind them today.
+    </p>
+  </header>
+
+  <!-- Legend -->
+  <div class="mb-10 grid gap-3 rounded-xl border border-line bg-surface p-5 sm:grid-cols-3">
+    {stages.map((stage) => (
+      <div class="flex items-start gap-2.5">
+        <span class="mt-0.5 text-accent">
+          <PlantIcon stage={stage.key} size={16} />
+        </span>
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-wide text-accent">
+            {stage.label}
+          </div>
+          <div class="mt-0.5 text-[12px] leading-snug text-ink-muted">
+            {stage.desc}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Notes grouped by stage, most mature first -->
+  {(['evergreen', 'growing', 'seedling'] as const).map((stageKey) =>
+    byStage[stageKey].length > 0 ? (
+      <section class="mb-10">
+        <div class="mb-3 flex items-center gap-2 text-accent">
+          <PlantIcon stage={stageKey} size={14} />
+          <h2 class="font-mono text-[11px] uppercase tracking-wide">
+            {stageKey}
+          </h2>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          {byStage[stageKey].map((note) => (
+            <GardenNoteCard note={note} />
+          ))}
+        </div>
+      </section>
+    ) : null
+  )}
+</BaseLayout>

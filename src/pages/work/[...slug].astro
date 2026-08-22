@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('work');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'work'>;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const statusLabel = {
+  shipped: 'shipped',
+  wip: 'in progress',
+  archived: 'archived',
+}[project.data.status];
+---
+
+<BaseLayout title={`${project.data.title} — Eden's Digital Garden`} description={project.data.summary}>
+  <article class="mx-auto max-w-garden">
+    <a href="/work/" class="mb-6 inline-block font-mono text-[11px] uppercase tracking-wide text-ink-muted transition hover:text-accent">
+      ← back to projects
+    </a>
+
+    <div class="mb-4 flex items-center justify-between font-mono text-[11px] uppercase tracking-wide text-ink-faint">
+      <span>{project.data.kind} · {project.data.year}</span>
+      <span class="text-accent">{statusLabel}</span>
+    </div>
+
+    <h1 class="font-display text-[36px] leading-tight text-ink sm:text-[44px]">
+      {project.data.title}
+    </h1>
+
+    <p class="mt-4 mb-8 text-[17px] leading-relaxed text-ink-muted">
+      {project.data.summary}
+    </p>
+
+    {project.data.links.length > 0 && (
+      <div class="mb-10 flex flex-wrap gap-2">
+        {project.data.links.map((link) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-[13px] text-ink-muted transition hover:border-accent hover:text-accent"
+          >
+            {link.label} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    )}
+
+    <div class="prose-garden">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
