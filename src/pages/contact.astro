@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialIcon from '../components/SocialIcon.astro';
-import { socials, contactEmail, whatsappUrl, cvUrl } from '../data/socials';
+import { socials, contactEmail, cvUrl } from '../data/socials';
 ---
 
 <BaseLayout
   title="Contact — Eden's Digital Garden"
-  description="Get in touch with Eden — email, WhatsApp, LinkedIn, and all the other channels."
+  description="Get in touch with Eden — email, LinkedIn, and all the other channels."
 >
   <article class="mx-auto max-w-garden">
     <header class="mb-10">
@@ -24,7 +24,7 @@ import { socials, contactEmail, whatsappUrl, cvUrl } from '../data/socials';
     </header>
 
     <!-- Primary contact methods -->
-    <section class="mb-10 grid gap-3 sm:grid-cols-2">
+    <section class="mb-10 grid gap-3 sm:grid-cols-3">
       <a
         href={`mailto:${contactEmail}`}
         class="group flex items-start gap-3 rounded-xl border border-line bg-elevated p-5 transition hover:border-accent"
@@ -44,28 +44,6 @@ import { socials, contactEmail, whatsappUrl, cvUrl } from '../data/socials';
           </div>
           <div class="mt-1.5 text-[12px] text-ink-faint">
             Best for job offers, collaboration, and anything substantial.
-          </div>
-        </div>
-      </a>
-
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group flex items-start gap-3 rounded-xl border border-line bg-elevated p-5 transition hover:border-accent"
-      >
-        <div class="mt-0.5 flex-shrink-0 text-accent">
-          <SocialIcon icon="whatsapp" size={22} />
-        </div>
-        <div class="min-w-0 flex-1">
-          <div class="font-display text-[17px] text-ink transition group-hover:text-accent">
-            WhatsApp
-          </div>
-          <div class="mt-0.5 font-mono text-[12px] text-ink-muted">
-            +49 152 1377 9513
-          </div>
-          <div class="mt-1.5 text-[12px] text-ink-faint">
-            Best for quick messages. WhatsApp Business.
           </div>
         </div>
       </a>
