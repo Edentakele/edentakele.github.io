@@ -118,6 +118,141 @@ import { socials, contactEmail, whatsappUrl, cvUrl } from '../data/socials';
       </a>
     </section>
 
+    <!-- Message form -->
+    <section class="mb-10">
+      <div class="mb-4">
+        <span class="eyebrow">or send me a message</span>
+      </div>
+      <form
+        id="contact-form"
+        class="space-y-4 rounded-xl border border-line bg-elevated p-5 sm:p-6"
+      >
+        <input type="hidden" name="access_key" value="ad38a1ca-58d2-4ce4-87fd-a0ad467744a4" />
+        <input type="hidden" name="subject" value="New message from edensdigitalgarden.com" />
+        <input type="hidden" name="from_name" value="edensdigitalgarden.com contact form" />
+
+        <!-- Honeypot: bots fill this, humans don't see it -->
+        <input
+          type="checkbox"
+          name="botcheck"
+          class="hidden"
+          style="display:none"
+          tabindex="-1"
+          autocomplete="off"
+        />
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="name" class="mb-1.5 block font-mono text-[11px] uppercase tracking-wide text-ink-muted">
+              Name
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              placeholder="Your name"
+              class="w-full rounded-md border border-line bg-page px-3 py-2 text-[14px] text-ink transition placeholder:text-ink-faint focus:border-accent focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="email" class="mb-1.5 block font-mono text-[11px] uppercase tracking-wide text-ink-muted">
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="you@example.com"
+              class="w-full rounded-md border border-line bg-page px-3 py-2 text-[14px] text-ink transition placeholder:text-ink-faint focus:border-accent focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="mb-1.5 block font-mono text-[11px] uppercase tracking-wide text-ink-muted">
+            Message
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            rows="5"
+            placeholder="Say hi, ask a question, or share an opportunity..."
+            class="w-full resize-y rounded-md border border-line bg-page px-3 py-2 text-[14px] text-ink transition placeholder:text-ink-faint focus:border-accent focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-4">
+          <p
+            id="form-status"
+            class="text-[13px] text-ink-muted"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <button
+            type="submit"
+            class="inline-flex flex-shrink-0 items-center gap-2 rounded-md border border-accent bg-accent px-4 py-2 text-[13px] transition hover:bg-accent-strong hover:border-accent-strong disabled:cursor-not-allowed disabled:opacity-50"
+            style="color: var(--color-page);"
+          >
+            Send message
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <script is:inline>
+      (function () {
+        const form = document.getElementById('contact-form');
+        if (!form) return;
+
+        const status = document.getElementById('form-status');
+        const btn = form.querySelector('button[type="submit"]');
+        const originalBtnText = btn.textContent;
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+
+          btn.disabled = true;
+          btn.textContent = 'Sending...';
+          status.textContent = '';
+          status.style.color = '';
+
+          const formData = new FormData(form);
+          const object = Object.fromEntries(formData);
+
+          try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+              },
+              body: JSON.stringify(object),
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+              status.textContent = "Thanks! I'll get back to you soon.";
+              status.style.color = 'var(--color-accent)';
+              form.reset();
+            } else {
+              status.textContent = 'Something went wrong. Please try emailing me directly.';
+              status.style.color = 'var(--color-ink-muted)';
+            }
+          } catch (error) {
+            status.textContent = 'Something went wrong. Please try emailing me directly.';
+            status.style.color = 'var(--color-ink-muted)';
+          } finally {
+            btn.disabled = false;
+            btn.textContent = originalBtnText;
+          }
+        });
+      })();
+    </script>
+
     <!-- All socials -->
     <section>
       <div class="mb-4">
