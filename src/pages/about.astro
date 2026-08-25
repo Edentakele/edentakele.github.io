@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlantIcon from '../components/PlantIcon.astro';
 import SocialIcon from '../components/SocialIcon.astro';
-import { socials, contactEmail, cvUrl } from '../data/socials';
+import { socials, contactEmail, whatsappUrl, cvUrl } from '../data/socials';
 ---
 
 <BaseLayout
@@ -10,21 +10,26 @@ import { socials, contactEmail, cvUrl } from '../data/socials';
   description="A little about me — Eden, software engineer turned cybersecurity researcher, based in Berlin."
 >
   <article class="mx-auto max-w-garden">
-    <header class="mb-10">
-      <div class="mb-2 flex items-center gap-2 text-accent">
-        <PlantIcon stage="evergreen" size={22} />
-        <span class="eyebrow">about</span>
+    <header class="mb-10 flex flex-col items-start gap-6 sm:flex-row sm:gap-8">
+      <div class="h-28 w-28 flex-shrink-0 overflow-hidden rounded-full border border-line bg-accent-soft">
+        <img src="/eden.jpg" alt="Eden" class="h-full w-full object-cover" />
       </div>
-      <h1 class="font-display text-[36px] leading-tight text-ink sm:text-[42px]">
-        Hi, I'm Eden
-      </h1>
+      <div>
+        <div class="mb-2 flex items-center gap-2 text-accent">
+          <PlantIcon stage="evergreen" size={22} />
+          <span class="eyebrow">about</span>
+        </div>
+        <h1 class="font-display text-[36px] leading-tight text-ink sm:text-[42px]">
+          Hi, I'm Eden
+        </h1>
+      </div>
     </header>
 
     <div class="prose-garden">
       <p>
         I'm a software engineer turned cybersecurity researcher, currently based
-        in Berlin. This site is where I put the
-        things I make, write, and learn.
+        in Berlin. This site is where I put the things I make, write, and learn
+        as I move through this field.
       </p>
 
       <h2>The short version</h2>
@@ -32,27 +37,31 @@ import { socials, contactEmail, cvUrl } from '../data/socials';
         I have a bachelor's in software engineering from Addis Ababa University
         and an MSc in Applied Cybersecurity from the Erasmus Mundus CyberMACS
         programme — Year 1 at Kadir Has University in Istanbul, Year 2 at SRH
-        Berlin. My thesis focused on software supply chain security: how you
-        detect attacks that sneak into your code before it ever reaches
-        production.
+        Berlin. My thesis explored cross-layer detection of software supply
+        chain attacks, and it's where I first picked up eBPF.
       </p>
       <p>
         Before the MSc, I worked as a research assistant at TÜBİTAK in Istanbul
-        and as a junior full-stack developer at Aquila ICT Solution in Addis
-        Ababa. I also co-founded Jama Software Solutions.
+        and as a junior full-stack developer at Aquila ICT Solution. I also
+        co-founded Jama Software Solutions.
+      </p>
+
+      <h2>What I'm interested in</h2>
+      <p>
+        Broadly: cybersecurity, IT, and software engineering. Specifically I've
+        spent time on web security, penetration testing basics, OSINT, and
+        supply chain / DevSecOps. I'm CCNA certified and comfortable across the
+        full stack (Node, Django, Laravel, React, PostgreSQL). I'm open to entry-level
+        roles that let me grow into either the security or engineering side.
       </p>
 
       <h2>What I'm focused on right now</h2>
       <p>
-        Job-hunting in software supply chain security across Berlin and remote,
-        with a soft spot for the companies that made me fall in love with the
-        field — Chainguard, Snyk, Endor Labs. I'm also open to broader
-        cybersecurity, IT, and software engineering roles.
-      </p>
-      <p>
-        On the side, I'm building a deliberately vulnerable package registry as
-        a teaching tool, working through the PortSwigger Web Security Academy,
-        publishing writeups, and learning German (A2.1 at VHS Treptow-Köpenick).
+        Job-hunting in cybersecurity, IT, and software engineering roles across
+        Berlin and remote. On the side, I'm working through the PortSwigger Web
+        Security Academy, learning German (A2.1 at VHS Treptow-Köpenick), and
+        setting up this digital garden and my content channels at
+        <strong>@edensdigitalgarden</strong>.
       </p>
 
       <h2>Why "digital garden"</h2>
@@ -84,6 +93,15 @@ import { socials, contactEmail, cvUrl } from '../data/socials';
           style="color: var(--color-page);"
         >
           Email me
+        </a>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-md border border-line-strong px-4 py-2 text-[13px] text-ink transition hover:border-accent hover:text-accent"
+        >
+          <SocialIcon icon="whatsapp" size={14} />
+          WhatsApp
         </a>
         <a
           href={cvUrl}

@@ -22,10 +22,8 @@ const projects = (await getCollection('work'))
 <BaseLayout>
   <!-- Hero -->
   <section class="mb-14 flex flex-col items-start gap-6 sm:mb-16 sm:flex-row sm:gap-8">
-    <!-- Photo placeholder. Replace `public/eden.jpg` with a real photo and uncomment the img. -->
-    <div class="flex h-24 w-24 flex-shrink-0 items-center justify-center rounded-full border border-line bg-accent-soft text-accent">
-      <PlantIcon stage="growing" size={44} />
-      <!-- <img src="/eden.jpg" alt="Eden" class="h-full w-full rounded-full object-cover" /> -->
+    <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-full border border-line bg-accent-soft sm:h-28 sm:w-28">
+      <img src="/eden.jpg" alt="Eden" class="h-full w-full object-cover" />
     </div>
     <div>
       <div class="mb-2 text-[13px] text-ink-muted">
@@ -35,8 +33,9 @@ const projects = (await getCollection('work'))
         Software engineer turned cybersecurity researcher, learning in public and growing a little garden of what I find.
       </h1>
       <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted">
-        Based in Berlin. MSc in Applied Cybersecurity, focused on
-        software supply chain security. I write, tinker in labs, and put it all here.
+        Based in Berlin. Applied Cybersecurity MSc with a software engineering background —
+        I explore across security, IT, and software, write about what I learn, and put
+        it all here.
       </p>
     </div>
   </section>
