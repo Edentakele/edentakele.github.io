@@ -1,39 +1,39 @@
 ---
 title: SCFusion
-summary: A cross-layer detection framework that fuses build-time and eBPF runtime signals to catch software supply chain attacks that either layer alone would miss.
+summary: An evaluation of build-time and runtime detection for software supply chain attacks. Combining the two detectors covered 63.3% of attack stages, versus 37.4% and 33.1% for each alone. Accepted at ITTSCONF 2026.
 kind: MSc thesis
 year: '2026'
 status: shipped
 featured: true
 order: 1
 links:
-  - label: Thesis PDF
-    href: https://github.com/edensdigitalgarden
-  - label: Conference abstract (IACyC 2026)
-    href: https://github.com/edensdigitalgarden
+  - label: Code & artifacts
+    href: https://github.com/Edentakele/supply-chain-attack-detection-experimental-artifacts
 ---
 
 ## The problem
 
-Software supply chain attacks show up at different points in the software lifecycle. Some are visible at build time — a suspicious dependency in the manifest, an anomalous file added to a build artifact. Others only surface at runtime — a package that behaves normally until it phones home.
+Software supply chain attacks unfold across the software lifecycle: during installation, building, and execution. A detector that watches only one of those stages may see only part of the attack.
 
-Most existing tools sit on one side of that divide. Build-time scanners miss anything that unfolds at runtime. Runtime monitors miss the structural clues you can only see when the code is being assembled.
+Most behavior-monitoring tools sit on one side of that divide. Build-time tools record what happens while software is built. Runtime tools watch what it does once it runs. My thesis asked a simple question: do the two together see more of an attack than either one alone?
 
-## What SCFusion is
+## What I did
 
-A union-based cross-layer framework that runs two detectors in parallel:
+I evaluated two detectors on the same attacks:
 
-- **Foreman** at build time — inspects manifests, lockfiles, and build artifacts
-- **GoLeash** at runtime — eBPF-based syscall observation of a running process
+- **Foreman** at build time, which records file and environment changes during the build
+- **GoLeash** at runtime, which enforces least-privilege policies for Go applications using eBPF
 
-Their outputs are fused with custom coverage metrics (StepR, StepP, ChainR, ChainP, TagCov, ChainCov) that measure per-step recall and precision as well as end-to-end chain coverage.
+Both were tested on all seven scenarios of **SynthChain**, a public benchmark of simulated multi-stage supply chain attacks. Because the benchmark's executable payloads are not publicly released, I built safe behavioral surrogates that reproduce each scenario's observable steps.
 
-## Results and honest gaps
+The two detectors report very different things, so I developed **SCFusion**, a stage-normalization method: it maps each detector's observations onto a shared set of attack stages, so the two can be compared and combined.
 
-Evaluated across seven synthetic supply chain attack scenarios in the SynthChain benchmark. The paper documents where each layer contributes signal, where they overlap, and where SCFusion catches attacks that either layer alone would miss. It also honestly documents SC1, SC2, and SC5 as coverage gaps — attack shapes the current implementation does not handle well.
+## Results
 
-A long abstract based on this work was submitted to IACyC 2026.
+Across the seven scenarios, the combined stage sets covered **63.3%** of attack stages on average, compared with **37.4%** for Foreman and **33.1%** for GoLeash.
 
-## Why it matters
+The detectors were complementary in five scenarios and overlapped in two. Installation was the stage most often missed by both. Some stages were not exercised by the surrogates at all; these are reported separately rather than counted as detector misses.
 
-Cross-layer detection is not a new idea, but there aren't many end-to-end implementations that let you compare build-time and runtime signals in the same experiment. SCFusion is a step toward being able to say, quantitatively, which layer catches which class of attack — and where the layers are actually complementary.
+## Paper
+
+E. T. Abtew, O. Ceylan, R. Creutzburg, and N. Shivananjappa, "Cross-Layer Evaluation and Fusion of Build-Time and Runtime Detection for Software Supply Chain Attacks," *2nd International Conference on Information Technologies, Trends and Systems (ITTSCONF 2026)*, SETSCI Conference Proceedings, Dec. 2026.

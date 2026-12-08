@@ -45,6 +45,27 @@ const projects = (await getCollection('work'))
     <CurrentlyGrowing />
   </div>
 
+  <!-- Publications -->
+  <section class="mb-14 sm:mb-16">
+    <div class="mb-4 flex items-baseline justify-between">
+      <h2 class="eyebrow">Publications</h2>
+    </div>
+    <ul class="flex flex-col gap-2.5">
+      <li class="rounded-lg border border-line bg-elevated p-5">
+        <div class="mb-1 font-mono text-[10px] uppercase tracking-wider text-ink-faint">IS&amp;T Electronic Imaging · 2027</div>
+        <h3 class="font-display text-[18px] leading-snug text-ink">Zero-Shot Classification of Cryptocurrency Related Twitter Content for OSINT Triage</h3>
+        <p class="mt-1 text-[14px] text-ink-muted">B. Gvozdenovic, <strong>E. T. Abtew</strong>, N. Nachevski, G. Batayeva · Burlingame, CA</p>
+      </li>
+      <li class="rounded-lg border border-line bg-elevated p-5">
+        <div class="mb-1 font-mono text-[10px] uppercase tracking-wider text-ink-faint">ITTSCONF · 2026</div>
+        <h3 class="font-display text-[18px] leading-snug text-ink">
+          <a href="/work/scfusion/" class="transition hover:text-accent">Cross-Layer Evaluation and Fusion of Build-Time and Runtime Detection for Software Supply Chain Attacks</a>
+        </h3>
+        <p class="mt-1 text-[14px] text-ink-muted"><strong>E. T. Abtew</strong>, O. Ceylan, R. Creutzburg, N. Shivananjappa · SETSCI Conference Proceedings · <a href="https://github.com/Edentakele/supply-chain-attack-detection-experimental-artifacts" class="text-accent hover:underline">code</a></p>
+      </li>
+    </ul>
+  </section>
+
   <!-- Latest video -->
   {featuredVideo && featuredVideo.youtubeId !== 'REPLACE_WITH_REAL_ID' && (
     <section class="mb-14 sm:mb-16">
