@@ -15,7 +15,7 @@ export const socials: SocialLink[] = [
   { label: 'GitHub', icon: 'github', href: 'https://github.com/Edentakele' },
 ];
 
-export const contactEmail = 'edenabtew07@gmail.com';
+export const contactEmail = 'edenabtew19@gmail.com';
 export const whatsappNumber = '4915213779513'; // no +, no spaces — used in wa.me link
 export const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 export const cvUrl = '/cv.pdf';
