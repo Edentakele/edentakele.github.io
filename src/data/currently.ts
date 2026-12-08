@@ -10,7 +10,7 @@ export const currently = [
     text: 'Applying to PhD programs in software supply chain security',
   },
   {
-    text: 'Learning German at A2 through VHS',
+    text: 'Learning German (A2)',
   },
   {
     text: 'Setting up my digital garden across YouTube, Substack, and other socials',
